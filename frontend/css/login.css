@@ -1,17 +1,138 @@
+/* 1. Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* 2. Page Background */
+body {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+/* 3. Center Everything Vertically & Horizontally */
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 20px;
+    gap: 32px;
+}
+
+/* 4. Top Title Section */
+.header {
+    text-align: center;
+}
+
+.app-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    font-size: 15px;
+    color: #64748b;
+}
+
+/* 5. Two Cards Row */
 .div-flex {
     display: flex;
-    align-items: center;
-    min-height: 100vh;
-    gap: 10px;
-
     justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 28px;
+    width: 100%;
+    max-width: 640px;
 }
 
-.role-card img {
-    width: 200px;
-    height: 200px;
-    border-radius: 10px;
-}
+/* 6. Shared Role Card */
 .role-card {
+    flex: 1 1 260px;
+    max-width: 290px;
+    background-color: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.09);
+}
+
+.role-card.student:hover {
+    border-color: #2563eb;
+}
+
+.role-card.faculty:hover {
+    border-color: #7c3aed;
+}
+
+/* 7. Card Image */
+.img-box {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background-color: #e2e8f0;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s;
+}
+
+.role-card:hover .img-box img {
+    transform: scale(1.04);
+}
+
+/* 8. Card Text & Action Label */
+.card-body {
+    padding: 20px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-body h2 {
+    font-size: 20px;
+}
+
+.card-body p {
+    font-size: 13.5px;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.card-btn {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.role-card.faculty .card-btn {
+    color: #7c3aed;
 }
