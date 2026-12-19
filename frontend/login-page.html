@@ -3,26 +3,54 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Login</title>
+        <title>Select Role — Quiz & Exam System</title>
         <link rel="stylesheet" href="./css/login.css" />
     </head>
     <body>
-        <div class="div-flex">
-            <div class="role-card student" data-role="student">
-                <img
-                    src="https://i.pinimg.com/736x/bb/22/a4/bb22a49e9deb8284bcd0247bf41f3426.jpg"
-                    alt="Student image"
-                />
-                <h2>Student</h2>
+        <main class="page">
+            <div class="header">
+                <span class="app-tag">Quiz &amp; Exam System</span>
+                <h1>Choose Your Role</h1>
+                <p>Select how you want to sign in to continue.</p>
             </div>
 
-            <div class="role-card faculty" data-role="faculty">
-                <img
-                    src="https://i.pinimg.com/1200x/c6/02/fb/c602fb0252afc0e51b725d0a4b6bf96e.jpg"
-                    alt="Faculty image"
-                />
-                <h2>Faculty</h2>
+            <div class="div-flex">
+                <a
+                    href="./login-form.html?role=student"
+                    class="role-card student"
+                    data-role="student"
+                >
+                    <div class="img-box">
+                        <img
+                            src="https://i.pinimg.com/736x/bb/22/a4/bb22a49e9deb8284bcd0247bf41f3426.jpg"
+                            alt="Student"
+                        />
+                    </div>
+                    <div class="card-body">
+                        <h2>Student</h2>
+                        <p>Join live exams with an exam code and view results.</p>
+                        <span class="card-btn">Continue as Student &rarr;</span>
+                    </div>
+                </a>
+
+                <a
+                    href="./login-form.html?role=faculty"
+                    class="role-card faculty"
+                    data-role="faculty"
+                >
+                    <div class="img-box">
+                        <img
+                            src="https://i.pinimg.com/1200x/c6/02/fb/c602fb0252afc0e51b725d0a4b6bf96e.jpg"
+                            alt="Faculty"
+                        />
+                    </div>
+                    <div class="card-body">
+                        <h2>Faculty</h2>
+                        <p>Start exams from themes, manage questions &amp; scores.</p>
+                        <span class="card-btn">Continue as Faculty &rarr;</span>
+                    </div>
+                </a>
             </div>
-        </div>
+        </main>
     </body>
 </html>
