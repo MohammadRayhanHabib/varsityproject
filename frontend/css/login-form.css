@@ -1,0 +1,134 @@
+/* 1. Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* 2. Page Background */
+body {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+/* 3. Center the Form on Screen */
+.div-form {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 4. White Card Box */
+form {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 380px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 5. Back Link */
+.back-link {
+    font-size: 14px;
+    color: #64748b;
+    text-decoration: none;
+    margin-bottom: 6px;
+}
+
+.back-link:hover {
+    color: #0f172a;
+}
+
+/* 6. Role Badge */
+.badge {
+    width: fit-content;
+    padding: 4px 12px;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 7. Heading & Subtitle */
+h1 {
+    font-size: 24px;
+    margin-top: 4px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+/* 8. Labels */
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 4px;
+}
+
+/* 9. Text & Password Inputs */
+input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+}
+
+/* 10. Password Show/Hide Wrapper */
+.password-box {
+    position: relative;
+    width: 100%;
+}
+
+.password-box input {
+    padding-right: 54px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* 11. Submit Button */
+.btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 12px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Login — Quiz & Exam System</title>
+        <link rel="stylesheet" href="./css/login-form.css" />
+    </head>
+    <body>
+        <main class="div-form">
+            <form id="login-form">
+                <a href="./login-page.html" class="back-link">&larr; Change Role</a>
+
+                <div class="badge" id="role-badge">Student</div>
+                <h1 id="form-title">Student Login</h1>
+                <p class="subtitle">Sign in to join exams and check results.</p>
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                />
+
+                <label for="password">Password</label>
+                <div class="password-box">
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    />
+                    <button type="button" id="toggle-pass" class="show-btn">
+                        Show
+                    </button>
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </main>
+
+        <script src="./js/login.js"></script>
+    </body>
+</html>

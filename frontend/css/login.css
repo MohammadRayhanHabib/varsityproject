@@ -1,0 +1,17 @@
+.div-flex {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    gap: 10px;
+
+    justify-content: center;
+}
+
+.role-card img {
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+}
+.role-card {
+    text-align: center;
+}
