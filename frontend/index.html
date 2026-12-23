@@ -3,9 +3,103 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
+        <title>CUB Exam Hub — Interactive Quiz &amp; Exam Portal</title>
+        <link rel="stylesheet" href="./css/login.css?v=15" />
     </head>
     <body>
-        <a href="login-page.html">a</a>
+        <!-- Clean Editorial Top Bar (with Mobile Hamburger Menu) -->
+        <header class="landing-nav">
+            <a href="./index.html" class="brand-lockup">
+                <span class="brand-main">CUB<span class="brand-sep">/</span>Exam Portal</span>
+                <span class="brand-caption">Canadian University of Bangladesh &middot; Dept. of CSE</span>
+            </a>
+
+            <button type="button" id="landing-menu-btn" class="landing-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                <svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+
+            <nav id="landing-nav-links" class="nav-links">
+                <a href="./login-form.html?role=student" class="nav-text-link">Student Login</a>
+                <a href="./login-form.html?role=faculty" class="nav-text-link">Faculty Login</a>
+                <a href="./register.html?role=student" class="nav-pill-btn">Create Account</a>
+            </nav>
+        </header>
+
+        <main class="landing-wrap">
+            <!-- Hero Section -->
+            <section class="hero-card">
+                <div class="hero-copy">
+                    <span class="hero-tag">Department of Computer Science &amp; Engineering</span>
+                    <h1>Where Exams Stay Simple &amp; Instant</h1>
+                    <p>
+                        Craft official CUB quiz and written question papers right on the sheet, launch named batch sessions, and publish marks whenever you are ready.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="./login-form.html?role=faculty" class="hero-cta">Faculty Studio</a>
+                        <a href="./login-form.html?role=student" class="hero-cta soft">Join Live Exam</a>
+                    </div>
+                </div>
+
+                <div class="hero-art-frame">
+                    <img src="./assets/hero-exam.jpg" alt="Student and professor collaborating on a CUB exam" />
+                </div>
+            </section>
+
+            <!-- Role Cards Row -->
+            <section class="bento-roles">
+                <a href="./login-form.html?role=student" class="role-card student" data-role="student">
+                    <div class="img-box">
+                        <img src="./assets/role-student.jpg" alt="Student illustration" />
+                    </div>
+                    <div class="card-body">
+                        <span class="role-chip">Student</span>
+                        <h2>Student Portal</h2>
+                        <p>Sign in with your Student ID, enter the 6-letter exam code, and check published results.</p>
+                        <span class="card-btn">Continue as Student &rarr;</span>
+                    </div>
+                </a>
+
+                <a href="./login-form.html?role=faculty" class="role-card faculty" data-role="faculty">
+                    <div class="img-box">
+                        <img src="./assets/role-faculty.jpg" alt="Faculty illustration" />
+                    </div>
+                    <div class="card-body">
+                        <span class="role-chip">Faculty</span>
+                        <h2>Faculty Portal</h2>
+                        <p>Edit MCQ &amp; Written CUB templates inline, name batch sessions, and publish marks on demand.</p>
+                        <span class="card-btn">Continue as Faculty &rarr;</span>
+                    </div>
+                </a>
+
+                <div class="bento-info">
+                    <h2>Built for CUB</h2>
+                    <div class="bento-list">
+                        <div class="bento-item">
+                            <span class="bento-num">01</span>
+                            <span>A4 Official CUB PDF Papers</span>
+                        </div>
+                        <div class="bento-item">
+                            <span class="bento-num">02</span>
+                            <span>Server-Synced Live Timer</span>
+                        </div>
+                        <div class="bento-item">
+                            <span class="bento-num">03</span>
+                            <span>Faculty-Controlled Mark Release</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script>
+            (function () {
+                const btn = document.getElementById("landing-menu-btn");
+                const nav = document.getElementById("landing-nav-links");
+                if (!btn || !nav) return;
+                btn.addEventListener("click", () => {
+                    const open = nav.classList.toggle("open");
+                    btn.setAttribute("aria-expanded", String(open));
+                });
+            })();
+        </script>
     </body>
 </html>

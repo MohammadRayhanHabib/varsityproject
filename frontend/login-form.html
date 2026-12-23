@@ -3,47 +3,161 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Login — Quiz & Exam System</title>
-        <link rel="stylesheet" href="./css/login-form.css" />
+        <title>Login — CUB Exam Hub</title>
+        <link rel="stylesheet" href="./css/login-form.css?v=15" />
     </head>
     <body>
-        <main class="div-form">
-            <form id="login-form">
-                <a href="./login-page.html" class="back-link"
-                    >&larr; Change Role</a
-                >
+        <div class="auth-split">
+            <aside class="auth-side">
+                <span class="auth-side-pill">Dept. of CSE &middot; CUB</span>
+                <div>
+                    <h2>Welcome Back to Your Exam Workspace</h2>
+                    <p>Sign in to manage official CUB question papers, launch named exams, or join live timed sessions.</p>
 
-                <div class="badge" id="role-badge"></div>
-                <h1 id="form-title">Student Login</h1>
-                <p class="subtitle">Sign in to join exams and check results.</p>
+                    <div class="auth-art">
+                        <img src="./assets/hero-exam.jpg" alt="University exam illustration" />
+                    </div>
 
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    required
-                />
+                    <div class="auth-tips">
+                        <div class="auth-tip">
+                            <span>Students sign in with Student ID + Email + Password</span>
+                        </div>
+                        <div class="auth-tip">
+                            <span>Forgot Password or Student ID? Recover in seconds</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-side-foot">Canadian University of Bangladesh &bull; Dept. of CSE</div>
+            </aside>
 
-                <label for="password">Password</label>
-                <div class="password-box">
+            <main class="div-form">
+                <!-- 1. Main Login Form -->
+                <form id="login-form">
+                    <a href="./index.html" class="back-link">&larr; Change Role</a>
+
+                    <div class="badge" id="role-badge">Student</div>
+                    <h1 id="form-title">Student Login</h1>
+                    <p class="subtitle" id="form-subtitle">
+                        Sign in with your Student ID to join exams and check results.
+                    </p>
+
+                    <div id="student-id-wrap" class="register-fields">
+                        <div class="label-row">
+                            <label for="student-id">Student ID *</label>
+                            <button type="button" id="open-recover-id-btn" class="inline-action-link">
+                                Forgot Student ID?
+                            </button>
+                        </div>
+                        <input
+                            type="text"
+                            name="student_id"
+                            id="student-id"
+                            placeholder="e.g. 26101001"
+                            required
+                        />
+                    </div>
+
+                    <label for="email">Email</label>
                     <input
-                        type="password"
-                        name="password"
-                        id="password"
-                        placeholder="Enter your password"
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="you@university.edu"
                         required
                     />
-                    <button type="button" id="toggle-pass" class="show-btn">
-                        🙄
+
+                    <div class="label-row">
+                        <label for="password">Password</label>
+                        <button type="button" id="open-forgot-pass-btn" class="inline-action-link">
+                            Forgot password?
+                        </button>
+                    </div>
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        />
+                        <button type="button" id="toggle-pass" class="show-btn">Show</button>
+                    </div>
+
+                    <div id="login-success" class="recovery-banner hidden"></div>
+                    <p id="error-msg" class="error-msg hidden"></p>
+
+                    <button type="submit" id="submit-btn" class="btn">Login</button>
+
+                    <p id="toggle-text" class="toggle-text">
+                        Don't have an account?
+                        <a id="register-link" href="./register.html?role=student" class="link-btn">Register</a>
+                    </p>
+                </form>
+
+                <!-- 2. Forgot Password Panel (6-digit Reset Code -> Set New Password) -->
+                <form id="forgot-pass-form" class="hidden">
+                    <button type="button" class="back-link back-to-login-btn" style="background: none; border: none; cursor: pointer; text-align: left">
+                        &larr; Back to Login
                     </button>
-                </div>
 
-                <button type="submit" class="btn">Login</button>
-            </form>
-        </main>
+                    <div class="badge">Password Recovery</div>
+                    <h1>Reset Password</h1>
+                    <p class="subtitle">
+                        Enter your registered email to get a 6-digit reset code, then set your new password.
+                    </p>
 
+                    <label for="fp-email">Registered Email</label>
+                    <input type="email" id="fp-email" placeholder="you@university.edu" required />
+
+                    <button type="button" id="send-otp-btn" class="secondary-btn">
+                        Get 6-Digit Reset Code
+                    </button>
+
+                    <div id="fp-otp-banner" class="recovery-banner hidden"></div>
+
+                    <div id="fp-reset-fields" class="register-fields hidden">
+                        <label for="fp-code">6-Digit Reset Code</label>
+                        <input type="text" id="fp-code" placeholder="e.g. 482910" maxlength="6" />
+
+                        <label for="fp-new-pass">New Password (min 6 chars)</label>
+                        <input type="password" id="fp-new-pass" placeholder="Enter new password" minlength="6" />
+
+                        <button type="submit" id="confirm-reset-btn" class="btn">Update Password</button>
+                    </div>
+
+                    <p id="fp-error" class="error-msg hidden"></p>
+                </form>
+
+                <!-- 3. Forgot Student ID Panel (Students Only: Email + Password -> Reveals Student ID) -->
+                <form id="recover-id-form" class="hidden">
+                    <button type="button" class="back-link back-to-login-btn" style="background: none; border: none; cursor: pointer; text-align: left">
+                        &larr; Back to Login
+                    </button>
+
+                    <div class="badge">Student ID Lookup</div>
+                    <h1>Find Your Student ID</h1>
+                    <p class="subtitle">
+                        Enter your registered email and password to recover your CUB Student ID.
+                    </p>
+
+                    <label for="rid-email">Registered Email</label>
+                    <input type="email" id="rid-email" placeholder="student@university.edu" required />
+
+                    <label for="rid-pass">Password</label>
+                    <input type="password" id="rid-pass" placeholder="Enter your password" required />
+
+                    <div id="rid-result" class="recovery-banner hidden"></div>
+                    <p id="rid-error" class="error-msg hidden"></p>
+
+                    <button type="submit" id="rid-submit-btn" class="btn">Recover Student ID</button>
+                    <button type="button" id="rid-use-btn" class="secondary-btn hidden">
+                        Fill Student ID &amp; Go to Login &rarr;
+                    </button>
+                </form>
+            </main>
+        </div>
+
+        <script src="./js/api.js"></script>
         <script src="./js/login.js"></script>
     </body>
 </html>

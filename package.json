@@ -1,0 +1,17 @@
+{
+    "name": "cub-exam-portal",
+    "version": "1.0.0",
+    "description": "CUB Interactive Quiz & Exam Portal (Hono + PostgreSQL on Vercel)",
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch --env-file=backend/.env backend/src/index.js",
+        "build": "node -e \"import('node:fs').then(fs => fs.cpSync('frontend', 'public', { recursive: true, force: true }))\""
+    },
+    "dependencies": {
+        "@hono/node-server": "^2.1.13",
+        "bcryptjs": "^3.0.3",
+        "dotenv": "^18.0.10",
+        "hono": "^5.0.3",
+        "pg": "^8.23.1"
+    }
+}

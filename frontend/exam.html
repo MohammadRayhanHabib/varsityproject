@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>CUB Examination Paper — Quiz &amp; Exam System</title>
+        <link rel="stylesheet" href="./css/base.css?v=10" />
+        <link rel="stylesheet" href="./css/exam.css?v=10" />
+    </head>
+    <body>
+        <!-- Screen-only Sticky Control Bar (hidden when printing paper) -->
+        <header class="exam-bar no-print">
+            <div>
+                <h1 id="exam-title" style="font-size: 17px">Loading Examination Paper...</h1>
+                <p id="exam-meta" class="muted"></p>
+            </div>
+            <div class="exam-bar-right">
+                <span id="answered-count-top" class="muted" style="font-size: 13px; font-weight: 600">0 / 0 answered</span>
+                <div id="timer-box" class="timer-box">--:--</div>
+                <button type="button" id="print-paper-btn" class="btn outline small">Print Paper</button>
+            </div>
+        </header>
+
+        <main class="paper-wrap">
+            <div id="exam-error" class="alert error hidden no-print"></div>
+
+            <form id="exam-form">
+                <!-- Authentic CUB Official Examination Question Paper -->
+                <article class="paper-sheet">
+                    <div id="cub-paper-header"></div>
+                    <div id="student-info-strip" class="paper-student-strip"></div>
+                    <div id="questions-container" class="paper-questions"></div>
+                </article>
+
+                <!-- Screen-only Submit Footer -->
+                <div class="card exam-footer no-print">
+                    <span id="answered-count" class="muted">0 / 0 answered</span>
+                    <button type="submit" id="submit-exam-btn" class="btn">Submit Examination Script</button>
+                </div>
+            </form>
+        </main>
+
+        <script src="./js/api.js?v=10"></script>
+        <script src="./js/cub-paper.js?v=10"></script>
+        <script src="./js/exam.js?v=10"></script>
+    </body>
+</html>

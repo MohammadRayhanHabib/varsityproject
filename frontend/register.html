@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Register — CUB Exam Hub</title>
+        <link rel="stylesheet" href="./css/login-form.css?v=15" />
+    </head>
+    <body>
+        <div class="auth-split">
+            <aside class="auth-side">
+                <span class="auth-side-pill">Dept. of CSE &middot; CUB</span>
+                <div>
+                    <h2>Create Your Student or Faculty Account</h2>
+                    <p>Join live timed CUB exams, review answer keys, or craft official exam papers in minutes.</p>
+
+                    <div class="auth-art">
+                        <img src="./assets/role-student.jpg" alt="Student registration illustration" />
+                    </div>
+
+                    <div class="auth-tips">
+                        <div class="auth-tip">
+                            <span>Student ID is verified and stamped on exam scripts</span>
+                        </div>
+                        <div class="auth-tip">
+                            <span>Instant access to both MCQ &amp; Written studios</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-side-foot">Canadian University of Bangladesh &bull; Dept. of CSE</div>
+            </aside>
+
+            <main class="div-form">
+                <form id="register-form">
+                    <a href="./index.html" class="back-link">&larr; Back to Roles</a>
+
+                    <div class="role-tabs">
+                        <button type="button" id="tab-student" class="role-tab active" data-role="student">Student</button>
+                        <button type="button" id="tab-faculty" class="role-tab" data-role="faculty">Faculty</button>
+                    </div>
+
+                    <h1 id="form-title">Student Registration</h1>
+                    <p class="subtitle" id="form-subtitle">
+                        Create your student account to join live exams.
+                    </p>
+
+                    <label for="full-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="name"
+                        placeholder="Mohammad Rayhan Habib"
+                        required
+                    />
+
+                    <div id="student-id-wrap" class="register-fields">
+                        <label for="student-id">Student ID *</label>
+                        <input
+                            type="text"
+                            id="student-id"
+                            name="student_id"
+                            placeholder="e.g. 26101045"
+                            required
+                        />
+                    </div>
+
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@university.edu"
+                        required
+                    />
+
+                    <label for="password">Password</label>
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="At least 6 characters"
+                            minlength="6"
+                            required
+                        />
+                        <button type="button" id="toggle-pass" class="show-btn">Show</button>
+                    </div>
+
+                    <label for="confirm-password">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm_password"
+                        placeholder="Re-enter your password"
+                        minlength="6"
+                        required
+                    />
+
+                    <p id="error-msg" class="error-msg hidden"></p>
+
+                    <button type="submit" id="submit-btn" class="btn">Create Account</button>
+
+                    <p class="toggle-text">
+                        Already have an account?
+                        <a id="login-link" href="./login-form.html?role=student" class="link-btn">Login</a>
+                    </p>
+                </form>
+            </main>
+        </div>
+
+        <script src="./js/api.js"></script>
+        <script src="./js/register.js"></script>
+    </body>
+</html>

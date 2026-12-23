@@ -1,0 +1,8 @@
+.agent/
+.vercel/
+.env
+backend/.env
+backend/uploads/
+node_modules/
+backend/node_modules/
+public/

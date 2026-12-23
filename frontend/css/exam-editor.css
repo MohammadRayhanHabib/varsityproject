@@ -1,0 +1,99 @@
+/* 1. Quick Math & Exam Symbol Insert Bar */
+.symbol-bar {
+    background-color: #f4f9fa;
+    border-bottom: 1px solid #d4e4e9;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.symbol-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0c0c34;
+}
+
+.symbol-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.sym-btn {
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.sym-btn:hover {
+    border-color: #649eb0;
+    background-color: #e6f1f4;
+    color: #0c0c34;
+}
+
+/* 2. Written Question Editor Specific Spacing */
+.written-q-input {
+    min-height: 54px;
+    line-height: 1.55;
+}
+
+.written-sub-hint {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.subpart-chip {
+    border: 1px dashed #94a3b8;
+    background-color: #ffffff;
+    color: #334155;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.subpart-chip:hover {
+    border-color: #2563eb;
+    color: #1d4ed8;
+    background-color: #eff6ff;
+}
+
+/* 3. Bottom Dual Add Buttons */
+.written-add-strip {
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.written-add-strip .add-q-btn {
+    flex: 1;
+    min-width: 220px;
+}
+
+.add-q-btn.secondary {
+    border-color: #649eb0;
+    background-color: #e6f1f4;
+    color: #0c0c34;
+}
+
+.add-q-btn.secondary:hover {
+    background-color: #d6e9ee;
+}

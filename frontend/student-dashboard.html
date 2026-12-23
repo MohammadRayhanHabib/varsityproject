@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Student Dashboard — CUB Exam Hub</title>
+        <link rel="stylesheet" href="./css/base.css?v=17" />
+        <link rel="stylesheet" href="./css/dashboard.css?v=17" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <!-- Left Sidebar Navigation with Premium Icons -->
+            <aside class="sidebar">
+                <div class="sidebar-brand">
+                    <div class="sidebar-cub-brand">
+                        <div class="sidebar-brand-text">
+                            <span class="sidebar-brand-title">CUB<span>/</span>Exam Portal</span>
+                            <span class="sidebar-brand-uni">Dept. of CSE &middot; Bangladesh</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px">
+                        <span class="badge">Student</span>
+                        <span class="sidebar-sub">Exam Portal</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="sidebar-section-label">Portal</div>
+                    <a href="#sec-join" class="sidebar-link active">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        <span>Join Live Exam</span>
+                    </a>
+                    <a href="#sec-history" class="sidebar-link">
+                        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>My Exam History</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="sidebar-user">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span id="user-name"></span>
+                    </div>
+                    <button type="button" id="logout-btn" class="btn outline small" style="width: 100%">
+                        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="app-main">
+                <!-- Compact Neutral Page Header -->
+                <header class="page-header">
+                    <div>
+                        <h1>Student Portal</h1>
+                        <p>Enter your 6-character exam code to start a timed exam or check published results below.</p>
+                    </div>
+                </header>
+
+                <!-- 3 Pastel Bento Student Stats Cards -->
+                <section class="stats-grid">
+                    <div class="stat-card soft-lavender">
+                        <div class="stat-head">
+                            <span class="stat-label">Exams Taken</span>
+                            <span class="stat-ico">
+                                <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            </span>
+                        </div>
+                        <div id="stat-taken" class="stat-value">0</div>
+                        <div class="stat-sub">Completed &amp; active</div>
+                    </div>
+
+                    <div class="stat-card dark-midnight">
+                        <div class="stat-head">
+                            <span class="stat-label">Average Score</span>
+                            <span class="stat-ico">
+                                <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            </span>
+                        </div>
+                        <div id="stat-avg" class="stat-value">--%</div>
+                        <div class="stat-sub">Across graded quizzes</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <span class="stat-label">Best Score</span>
+                            <span class="stat-ico">
+                                <svg class="ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+                            </span>
+                        </div>
+                        <div id="stat-best" class="stat-value">--%</div>
+                        <div class="stat-sub">Personal highest mark</div>
+                    </div>
+                </section>
+
+                <!-- 1. Join Exam with Short 6-char Code -->
+                <section id="sec-join" class="card">
+                    <h2 class="card-title">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                        <span>Join Live Exam</span>
+                    </h2>
+                    <p class="muted">Enter the 6-character exam code shared by your faculty.</p>
+
+                    <form id="join-form" class="join-box">
+                        <input
+                            type="text"
+                            id="exam-code-input"
+                            class="code-input"
+                            placeholder="e.g. K7M9P2"
+                            maxlength="12"
+                            required
+                        />
+                        <button type="submit" id="join-btn" class="btn">
+                            <span>Join Exam</span>
+                            <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                    </form>
+
+                    <div id="join-error" class="alert error hidden"></div>
+                </section>
+
+                <!-- 2. Past Exam Attempts Table -->
+                <section id="sec-history" class="workspace-section">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="card-title">
+                                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <span>My Exam History</span>
+                            </h2>
+                            <p class="muted">Your completed and in-progress exam attempts.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Exam Name</th>
+                                        <th>Code</th>
+                                        <th>Score</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attempts-body">
+                                    <tr>
+                                        <td colspan="5" class="muted">Loading history...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <script src="./js/api.js?v=18"></script>
+        <script src="./js/student-dashboard.js?v=14"></script>
+    </body>
+</html>

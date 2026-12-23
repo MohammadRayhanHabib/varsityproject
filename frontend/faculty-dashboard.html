@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Faculty Workspace — CUB Exam Portal</title>
+        <link rel="stylesheet" href="./css/base.css?v=17" />
+        <link rel="stylesheet" href="./css/dashboard.css?v=17" />
+        <link rel="stylesheet" href="./css/exam.css?v=17" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <!-- Deep Maple Burgundy Left Sidebar -->
+            <aside class="sidebar no-print">
+                <div class="sidebar-brand">
+                    <div class="sidebar-cub-brand">
+                        <div class="sidebar-brand-text">
+                            <span class="sidebar-brand-title">CUB<span>/</span>Exam Portal</span>
+                            <span class="sidebar-brand-uni">Dept. of CSE &middot; Bangladesh</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px">
+                        <span class="badge faculty">Faculty</span>
+                        <span class="sidebar-sub">Admin Console</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="sidebar-section-label">Workspace</div>
+                    <a href="#sec-papers" class="sidebar-link active faculty">
+                        <span class="sidebar-link-main">
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span>Question Papers</span>
+                        </span>
+                        <span id="nav-papers-count" class="nav-count">0</span>
+                    </a>
+                    <a href="#sec-sessions" class="sidebar-link">
+                        <span class="sidebar-link-main">
+                            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+                            <span>Exam Sessions</span>
+                        </span>
+                        <span id="nav-sessions-count" class="nav-count">0</span>
+                    </a>
+
+                    <div class="sidebar-section-label">Paper Studios</div>
+                    <a href="./quiz-editor.html" class="sidebar-link">
+                        <span class="sidebar-link-main">
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            <span>MCQ Quiz Studio</span>
+                        </span>
+                    </a>
+                    <a href="./exam-editor.html" class="sidebar-link">
+                        <span class="sidebar-link-main">
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                            <span>Written Exam Studio</span>
+                        </span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="sidebar-user">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span id="user-name"></span>
+                    </div>
+                    <button type="button" id="logout-btn" class="btn outline small" style="width: 100%">
+                        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Executive Split Workspace -->
+            <main class="app-main">
+                <!-- 1. Editorial Command Header -->
+                <header class="page-header no-print">
+                    <div>
+                        <h1>Faculty Workspace</h1>
+                        <p>Build official CUB papers, launch timed batch exams, and release verified marks.</p>
+                    </div>
+                    <div class="topbar-actions">
+                        <button type="button" id="toggle-image-exam-btn" class="btn gold small">
+                            <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span>Image Exam</span>
+                        </button>
+                        <a href="./exam-editor.html" class="btn outline small">
+                            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                            <span>New Written</span>
+                        </a>
+                        <a href="./quiz-editor.html" class="btn small">
+                            <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>New MCQ Quiz</span>
+                        </a>
+                    </div>
+                </header>
+
+                <!-- 2. Asymmetric Bento Overview: Burgundy Pulse + Studio Launch Dock -->
+                <section class="overview-bento no-print">
+                    <div class="pulse-hero">
+                        <div class="pulse-hero-top">
+                            <span class="pulse-title">Department Overview</span>
+                            <span class="pulse-live-tag">CUB &middot; CSE Exam Hub</span>
+                        </div>
+                        <div class="pulse-metrics">
+                            <div class="pulse-metric">
+                                <span class="pulse-label">Papers</span>
+                                <span id="stat-papers" class="pulse-val">0</span>
+                                <span class="pulse-sub">Ready templates</span>
+                            </div>
+                            <div class="pulse-metric is-highlight">
+                                <span class="pulse-label">Active Now</span>
+                                <span id="stat-active" class="pulse-val">0</span>
+                                <span class="pulse-sub">Running live</span>
+                            </div>
+                            <div class="pulse-metric">
+                                <span class="pulse-label">Sessions</span>
+                                <span id="stat-sessions" class="pulse-val">0</span>
+                                <span class="pulse-sub">Hosted total</span>
+                            </div>
+                            <div class="pulse-metric">
+                                <span class="pulse-label">Scripts</span>
+                                <span id="stat-submissions" class="pulse-val">0</span>
+                                <span class="pulse-sub">Submitted</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="studio-dock">
+                        <div class="studio-dock-head">
+                            <h2>Quick Paper Studios</h2>
+                            <span class="muted">Create &amp; print official A4 sheets</span>
+                        </div>
+                        <div class="studio-dock-links">
+                            <a href="./quiz-editor.html" class="studio-tile">
+                                <span class="studio-tile-ico rose">
+                                    <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                </span>
+                                <span class="studio-tile-copy">
+                                    <strong>MCQ Quiz Studio</strong>
+                                    <span>Auto-graded multi-set quizzes</span>
+                                </span>
+                                <span class="studio-arrow">&rarr;</span>
+                            </a>
+                            <a href="./exam-editor.html" class="studio-tile">
+                                <span class="studio-tile-ico gold">
+                                    <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                                </span>
+                                <span class="studio-tile-copy">
+                                    <strong>Written Exam Studio</strong>
+                                    <span>Midterm &amp; final A4 papers</span>
+                                </span>
+                                <span class="studio-arrow">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="status-msg" class="alert hidden no-print"></div>
+
+                <!-- Live Code Banner -->
+                <section id="live-banner" class="live-code-banner hidden no-print">
+                    <div>
+                        <div class="muted">Live Exam Started! Share this 6-letter code with students:</div>
+                        <div id="live-banner-title" style="font-weight: 700; margin-top: 3px; font-size: 16px"></div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span id="live-banner-code" class="big-code">------</span>
+                        <button type="button" id="copy-code-btn" class="btn outline small">Copy Code</button>
+                    </div>
+                </section>
+
+                <!-- 1-Click Image Question Paper Uploader (Expands cleanly across workspace) -->
+                <form id="image-exam-form" class="hidden image-exam-panel no-print">
+                    <div class="image-exam-head">
+                        <div>
+                            <strong>Start Exam from Question Paper Image</strong>
+                            <p class="muted" style="margin-top: 2px">
+                                Upload a photo/screenshot of your question paper and launch instantly — grade marks manually later on the Marksheet.
+                            </p>
+                        </div>
+                        <button type="button" id="close-image-exam-btn" class="btn outline small">Cancel</button>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="img-exam-title">Exam Name *</label>
+                            <input type="text" id="img-exam-title" class="input" placeholder="e.g. CSE-2101 Quiz 02 — Spring 2026" required />
+                        </div>
+                        <div class="field">
+                            <label for="img-exam-code">Course Code</label>
+                            <input type="text" id="img-exam-code" class="input" placeholder="e.g. CSE-2101" value="CSE-1303.1" />
+                        </div>
+                        <div class="field">
+                            <label for="img-exam-time">Duration (minutes) *</label>
+                            <input type="number" id="img-exam-time" class="input" value="30" min="1" max="300" required />
+                        </div>
+                        <div class="field">
+                            <label for="img-exam-marks">Full Marks *</label>
+                            <input type="number" id="img-exam-marks" class="input" value="20" min="1" max="200" required />
+                        </div>
+                    </div>
+
+                    <div class="image-upload-grid">
+                        <div class="image-drop-box">
+                            <label for="img-exam-file-a"><strong>Question Image (Set A) *</strong> <span class="muted">(PNG/JPG/WEBP, max 2 MB)</span></label>
+                            <input type="file" id="img-exam-file-a" accept="image/png,image/jpeg,image/webp,image/gif" required />
+                            <img id="img-preview-a" class="img-upload-preview hidden" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Set A preview" />
+                        </div>
+                        <div class="image-drop-box">
+                            <label for="img-exam-file-b"><strong>Optional Set B Image</strong> <span class="muted">(add 2nd photo to auto-split students)</span></label>
+                            <input type="file" id="img-exam-file-b" accept="image/png,image/jpeg,image/webp,image/gif" />
+                            <img id="img-preview-b" class="img-upload-preview hidden" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Set B preview" />
+                        </div>
+                    </div>
+
+                    <div class="image-exam-actions">
+                        <button type="button" id="save-image-only-btn" class="btn outline small">Save Paper Only</button>
+                        <button type="submit" id="launch-image-exam-btn" class="btn small">Upload &amp; Start Live Exam</button>
+                    </div>
+                </form>
+
+                <!-- 3. Main 2-Column Split Workspace: Question Papers (Left) + Sessions Activity Rail (Right) -->
+                <div class="admin-split no-print">
+                    <!-- LEFT RAIL: Horizontal Academic Dossier Cards -->
+                    <section id="sec-papers" class="workspace-section">
+                        <div class="section-header">
+                            <div>
+                                <h2 class="card-title">
+                                    <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                    <span>Question Papers</span>
+                                </h2>
+                                <p class="muted">Select any dossier to launch a live exam, edit inline, or print A4.</p>
+                            </div>
+                        </div>
+
+                        <div class="papers-toolbar">
+                            <input
+                                type="search"
+                                id="paper-search"
+                                class="paper-search"
+                                placeholder="Filter by title or course..."
+                                aria-label="Search papers"
+                            />
+                            <div id="paper-filters" class="filter-pills">
+                                <button type="button" class="filter-pill active" data-filter="all">All</button>
+                                <button type="button" class="filter-pill" data-filter="mcq">MCQ</button>
+                                <button type="button" class="filter-pill" data-filter="written">Written</button>
+                            </div>
+                        </div>
+
+                        <div id="themes-grid" class="dossier-list">
+                            <p class="muted">Loading CUB papers...</p>
+                        </div>
+                    </section>
+
+                    <!-- RIGHT RAIL: Live & Past Sessions Activity Feed -->
+                    <section id="sec-sessions" class="workspace-section sessions-rail">
+                        <div class="section-header">
+                            <div>
+                                <h2 class="card-title">
+                                    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    <span>Exam Sessions</span>
+                                </h2>
+                                <p class="muted">Live codes, submission progress &amp; marksheet controls.</p>
+                            </div>
+                        </div>
+
+                        <div id="sessions-body" class="session-feed">
+                            <p class="muted">Loading sessions...</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 4. Live CUB Official Paper Preview (Full Width Printable A4) -->
+                <section id="paper-preview-section" class="card hidden preview-card">
+                    <div class="section-header no-print">
+                        <div>
+                            <h2 id="preview-title" class="card-title">CUB Question Paper Preview</h2>
+                            <p class="muted">Exact layout students see — click "Print / Save PDF" for a clean A4 exam sheet.</p>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                            <button type="button" id="print-preview-btn" class="btn small">Print / Save PDF</button>
+                            <button type="button" id="close-preview-btn" class="btn outline small">Close Preview</button>
+                        </div>
+                    </div>
+
+                    <article id="preview-paper-sheet" class="paper-sheet"></article>
+                </section>
+
+                <!-- 5. Inline Question Editor Panel -->
+                <section id="editor-section" class="card hidden no-print">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="editor-title" class="card-title">Questions</h2>
+                            <p class="muted">Add Written (multi-part CUB style) or Auto-graded MCQ questions.</p>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                            <button type="button" id="editor-preview-btn" class="btn small">Preview Paper</button>
+                            <button type="button" id="close-editor-btn" class="btn outline small">Close Editor</button>
+                        </div>
+                    </div>
+
+                    <form id="add-question-form" class="inline-panel">
+                        <strong>Add New Question</strong>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="q-type">Question Type</label>
+                                <select id="q-type" class="input">
+                                    <option value="written">Written / Descriptive (CUB Style)</option>
+                                    <option value="mcq">MCQ (Auto-Graded)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="q-marks">Marks</label>
+                                <input type="number" id="q-marks" class="input" value="10" min="1" max="100" required />
+                            </div>
+                        </div>
+
+                        <div class="field" style="margin-top: 10px">
+                            <label for="q-text">Question Text (press Enter for (a), (b), (i), (ii) sub-parts)</label>
+                            <textarea
+                                id="q-text"
+                                class="input textarea-input"
+                                rows="4"
+                                placeholder="(a) First part of the question...&#10;(b) Second part of the question..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div id="mcq-fields" class="form-grid hidden">
+                            <div class="field">
+                                <label for="q-a">Option A</label>
+                                <input type="text" id="q-a" class="input" />
+                            </div>
+                            <div class="field">
+                                <label for="q-b">Option B</label>
+                                <input type="text" id="q-b" class="input" />
+                            </div>
+                            <div class="field">
+                                <label for="q-c">Option C</label>
+                                <input type="text" id="q-c" class="input" />
+                            </div>
+                            <div class="field">
+                                <label for="q-d">Option D</label>
+                                <input type="text" id="q-d" class="input" />
+                            </div>
+                            <div class="field">
+                                <label for="q-correct">Correct Option</label>
+                                <select id="q-correct" class="input">
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn small" style="margin-top: 12px">Add Question</button>
+                    </form>
+
+                    <div id="questions-list"></div>
+                </section>
+            </main>
+        </div>
+
+        <script src="./js/api.js?v=18"></script>
+        <script src="./js/cub-paper.js?v=15"></script>
+        <script src="./js/faculty-dashboard.js?v=15"></script>
+    </body>
+</html>

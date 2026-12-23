@@ -1,0 +1,9 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "redirects": [
+        { "source": "/login-page.html", "destination": "/index.html", "permanent": true }
+    ],
+    "rewrites": [
+        { "source": "/", "destination": "/index.html" }
+    ]
+}

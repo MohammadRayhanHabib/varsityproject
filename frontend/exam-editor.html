@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>CUB Examination Paper</title>
+        <link rel="stylesheet" href="./css/base.css?v=8" />
+        <link rel="stylesheet" href="./css/exam.css?v=8" />
+        <link rel="stylesheet" href="./css/quiz-editor.css?v=8" />
+        <link rel="stylesheet" href="./css/exam-editor.css?v=8" />
+    </head>
+    <body class="studio-body">
+        <!-- 1. Canva-Style Top Studio Toolbar (hidden when printing) -->
+        <header class="studio-bar no-print">
+            <div class="studio-bar-left">
+                <a href="./faculty-dashboard.html" class="btn outline small">&larr; Dashboard</a>
+                <span id="save-state-pill" class="state-pill">Written Exam Template</span>
+            </div>
+
+            <div class="studio-hint">
+                Click any text on the CUB paper to edit &bull; Add <strong>(a)/(b)</strong> sub-parts or math symbols directly
+            </div>
+
+            <div class="studio-bar-right">
+                <button type="button" id="print-btn" class="btn outline small">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span>Print / PDF</span>
+                </button>
+                <button type="button" id="save-paper-btn" class="btn small">Save Exam Paper</button>
+                <button type="button" id="launch-exam-btn" class="btn purple small">Start Live Exam</button>
+            </div>
+        </header>
+
+        <!-- 2. Quick Math & Exam Symbols Insert Bar (hidden when printing) -->
+        <div class="symbol-bar no-print">
+            <span class="symbol-label">Insert Symbol at Cursor:</span>
+            <div id="symbol-buttons" class="symbol-buttons">
+                <button type="button" class="sym-btn" data-sym="²">x²</button>
+                <button type="button" class="sym-btn" data-sym="³">x³</button>
+                <button type="button" class="sym-btn" data-sym="√">√</button>
+                <button type="button" class="sym-btn" data-sym="π">π</button>
+                <button type="button" class="sym-btn" data-sym="θ">θ</button>
+                <button type="button" class="sym-btn" data-sym="≤">≤</button>
+                <button type="button" class="sym-btn" data-sym="≥">≥</button>
+                <button type="button" class="sym-btn" data-sym="≠">≠</button>
+                <button type="button" class="sym-btn" data-sym="·">·</button>
+                <button type="button" class="sym-btn" data-sym="×">×</button>
+                <button type="button" class="sym-btn" data-sym="→">→</button>
+                <button type="button" class="sym-btn" data-sym="∫">∫</button>
+                <button type="button" class="sym-btn" data-sym="∮">∮</button>
+                <button type="button" class="sym-btn" data-sym="∑">∑</button>
+                <button type="button" class="sym-btn" data-sym="∞">∞</button>
+                <button type="button" class="sym-btn" data-sym="‖v‖">‖v‖</button>
+            </div>
+        </div>
+
+        <!-- 3. Status Alert & Live Exam Code Banner (hidden when printing) -->
+        <div class="studio-alerts no-print">
+            <div id="studio-status" class="alert hidden"></div>
+
+            <section id="studio-live-banner" class="studio-live-banner hidden">
+                <div>
+                    <div style="font-size: 13px; color: #d8dcff; font-weight: 600">
+                        Live Written Exam Started! Share this 6-letter code with students:
+                    </div>
+                    <div id="live-title" style="font-weight: 700; margin-top: 2px"></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                    <span id="live-code" class="studio-big-code">------</span>
+                    <button type="button" id="copy-live-code-btn" class="btn outline small">Copy Code</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- 3b. Question Set Switcher Bar (Set A / B / C / D auto-split across students) -->
+        <div class="set-toolbar no-print">
+            <div class="set-toolbar-left">
+                <span class="set-toolbar-label">Question Sets:</span>
+                <div id="set-tabs" class="set-tabs">
+                    <button type="button" class="set-tab active" data-set="ALL">All Sets</button>
+                    <button type="button" class="set-tab" data-set="A">Set A</button>
+                    <button type="button" class="set-tab" data-set="B">Set B</button>
+                    <button type="button" class="set-tab" data-set="C">Set C</button>
+                    <button type="button" class="set-tab" data-set="D">Set D</button>
+                </div>
+            </div>
+            <div id="set-split-hint" class="set-split-hint">
+                Single Set (Set A) — add questions to Set B/C/D to auto-split students
+            </div>
+        </div>
+
+        <!-- 4. Canva-Style Desk Workspace with Live Editable Official CUB Written Paper -->
+        <main class="studio-canvas">
+            <article id="cub-paper" class="paper-sheet studio-sheet">
+                <!-- Editable Official CUB Header -->
+                <header class="paper-header">
+                    <div class="paper-brand">
+                        <svg class="maple-icon" viewBox="0 0 64 64" aria-hidden="true">
+                            <path
+                                fill="currentColor"
+                                d="M32 3l5.2 13.8 8.3-4.2-2.6 12.2 11.1-2.5-5.6 9.5 6.6 4.7-12.4 3.5 1.8 7.5-10.4-2.8V61h-4V44.7l-10.4 2.8 1.8-7.5-12.4-3.5 6.6-4.7-5.6-9.5 11.1 2.5-2.6-12.2 8.3 4.2z"
+                            />
+                        </svg>
+                        <div class="brand-text">
+                            <div class="brand-line">CANADIAN</div>
+                            <div class="brand-line">UNIVERSITY</div>
+                            <div class="brand-line sub">OF BANGLADESH</div>
+                            <div class="brand-motto">Inspiring Applied Knowledge</div>
+                        </div>
+                    </div>
+
+                    <div class="paper-heading">
+                        <input
+                            type="text"
+                            id="tpl-school"
+                            class="editable-line paper-school"
+                            value="SCHOOL OF SCIENCE AND ENGINEERING"
+                            aria-label="School Name"
+                        />
+                        <input
+                            type="text"
+                            id="tpl-dept"
+                            class="editable-line paper-dept"
+                            value="Department of Computer Science and Engineering"
+                            aria-label="Department Name"
+                        />
+                        <input
+                            type="text"
+                            id="tpl-term"
+                            class="editable-line paper-line"
+                            value="Final Examination, Summer 2026"
+                            aria-label="Exam Term"
+                        />
+                        <div class="course-inline-row paper-line">
+                            <span id="tpl-course-code" class="editable-span bold-span" contenteditable="true" spellcheck="false">MATH-2161.1</span><span class="editable-span" contenteditable="true">:</span><span id="tpl-title" class="editable-span" contenteditable="true">Matrices and Vectors</span>
+                        </div>
+                        <div class="course-inline-row paper-line">
+                            <span class="editable-span" contenteditable="true">Course Teacher:</span>
+                            <span id="tpl-teacher" class="editable-span" contenteditable="true">Course Teacher</span>
+                        </div>
+                        <div class="course-inline-row paper-line">
+                            <span class="editable-span" contenteditable="true">Date:</span>
+                            <span id="tpl-date" class="editable-span" contenteditable="true"></span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Double-Ruled Duration & Full Marks Bar (Every label & value editable!) -->
+                <div class="paper-meta-bar">
+                    <div class="duration-edit-group">
+                        <span class="editable-span" contenteditable="true">Duration:</span>
+                        <span id="tpl-duration-label" class="editable-span" contenteditable="true">2 Hours</span>
+                        <span class="timer-hint-chip no-print">Timer (min):</span>
+                        <input
+                            type="number"
+                            id="tpl-minutes"
+                            class="editable-num no-print"
+                            value="120"
+                            min="1"
+                            max="300"
+                            aria-label="Live exam timer in minutes"
+                        />
+                    </div>
+                    <div class="fullmarks-edit-group">
+                        <span class="editable-span" contenteditable="true">Full marks:</span>
+                        <span id="tpl-total-marks" class="editable-span" contenteditable="true" title="Auto-calculated — click to override (e.g. 40)">40</span>
+                    </div>
+                </div>
+
+                <!-- Editable Centered Italic Instructions -->
+                <textarea
+                    id="tpl-instructions"
+                    class="editable-instructions paper-instructions"
+                    rows="3"
+                    aria-label="Paper Instructions"
+                >(There are Five questions. Answer Four of them. Figures in the right margin indicate full marks. Parts of the same questions are to be answered sequentially. The calculation steps have to be shown properly. Writing anything on the question paper is strictly prohibited)</textarea>
+
+                <!-- Editable Written Questions Container -->
+                <div id="written-questions-editor" class="paper-questions"></div>
+
+                <!-- Canva-Style Add Written Question Buttons (hidden on print) -->
+                <div class="add-q-strip written-add-strip no-print">
+                    <button type="button" id="add-multipart-btn" class="add-q-btn">
+                        + Add Multi-Part Question (a) &amp; (b)
+                    </button>
+                    <button type="button" id="add-single-btn" class="add-q-btn secondary">
+                        + Add Single Written Question
+                    </button>
+                </div>
+            </article>
+        </main>
+
+        <script src="./js/api.js?v=4"></script>
+        <script src="./js/cub-paper.js?v=4"></script>
+        <script src="./js/exam-editor.js?v=4"></script>
+    </body>
+</html>

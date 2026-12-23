@@ -1,0 +1,913 @@
+/* 1. Student Join Exam Box */
+.join-box {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.code-input {
+    flex: 1;
+    min-width: 210px;
+    padding: 12px 16px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-family: var(--sn-mono);
+    border: 1.5px solid var(--sn-border-strong);
+    border-radius: var(--sn-radius-md);
+    background-color: #ffffff;
+    color: var(--sn-ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.code-input:focus {
+    border-color: var(--sn-coastal);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(100, 158, 176, 0.2);
+}
+
+/* 2. Asymmetric Bento Overview (Coastal Teal Hero Pulse + 3-Pastel Studio Dock) */
+.overview-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(290px, 0.92fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* Coastal Teal Pulse Hero matching the exact top band of the Home Page */
+.pulse-hero {
+    background-color: var(--sn-coastal);
+    border: 1px solid var(--sn-coastal-border);
+    border-radius: var(--sn-radius-lg);
+    padding: 20px 24px 22px;
+    color: var(--sn-ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: var(--sn-shadow-card);
+}
+
+.pulse-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.pulse-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #0c1f2b;
+}
+
+.pulse-live-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sn-ink);
+}
+
+.pulse-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pulse-metric {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Subtle 3-Pastel Signature Tints right inside the Overview Tiles */
+.pulse-metric:nth-child(1) {
+    background-color: var(--sn-peri);
+    border-color: var(--sn-peri-border);
+}
+
+.pulse-metric:nth-child(2) {
+    background-color: var(--sn-peach-bg);
+    border-color: var(--sn-peach-border);
+}
+
+.pulse-metric:nth-child(3) {
+    background-color: var(--sn-mint);
+    border-color: var(--sn-mint-border);
+}
+
+.pulse-metric:nth-child(4) {
+    background-color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sn-muted);
+}
+
+.pulse-metric:nth-child(1) .pulse-label { color: var(--sn-peri-text); }
+.pulse-metric:nth-child(2) .pulse-label { color: var(--sn-peach-text); }
+.pulse-metric:nth-child(3) .pulse-label { color: var(--sn-mint-text); }
+
+.pulse-val {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--sn-ink);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.pulse-sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sn-muted);
+}
+
+/* Right Bento: Quick Paper Studios Dock with Periwinkle & Blush Peach Tiles */
+.studio-dock {
+    background-color: var(--sn-surface);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--sn-shadow-card);
+}
+
+.studio-dock-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.studio-dock-head h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--sn-ink);
+    letter-spacing: -0.015em;
+}
+
+.studio-dock-head .muted {
+    font-size: 12.5px;
+}
+
+.studio-dock-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.studio-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--sn-peri-border);
+    background-color: var(--sn-peri);
+    transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.studio-tile:nth-child(2) {
+    background-color: var(--sn-peach-bg);
+    border-color: var(--sn-peach-border);
+}
+
+.studio-tile:hover {
+    border-color: var(--sn-ink);
+    transform: translateX(2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.studio-tile-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.88);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.studio-tile-ico.rose {
+    color: var(--sn-peri-text);
+}
+
+.studio-tile-ico.gold {
+    color: var(--sn-peach-text);
+}
+
+.studio-tile-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.studio-tile-copy strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--sn-ink);
+    line-height: 1.2;
+}
+
+.studio-tile-copy span {
+    font-size: 12px;
+    color: var(--sn-text);
+}
+
+.studio-arrow {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--sn-ink);
+}
+
+/* 3. Main 2-Column Split Workspace */
+.admin-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.92fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.card .section-header {
+    margin-bottom: 16px;
+}
+
+.papers-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.paper-search {
+    flex: 1;
+    min-width: 190px;
+    padding: 8px 13px;
+    font-size: 13.5px;
+    border: 1px solid var(--sn-border-strong);
+    border-radius: var(--sn-radius-sm);
+    background-color: #ffffff;
+    color: var(--sn-ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.paper-search:focus {
+    border-color: var(--sn-coastal);
+    box-shadow: 0 0 0 3px rgba(100, 158, 176, 0.18);
+}
+
+.filter-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--sn-radius-sm);
+    background-color: #eef2ef;
+    border: 1px solid var(--sn-border);
+}
+
+.filter-pill {
+    border: none;
+    background: transparent;
+    color: var(--sn-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.14s, color 0.14s;
+}
+
+.filter-pill:hover {
+    color: var(--sn-ink);
+}
+
+.filter-pill.active {
+    background-color: var(--sn-primary);
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 4. Horizontal Academic Dossier Paper Cards (Periwinkle MCQ Spine / Blush Peach Written Spine) */
+.dossier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dossier-card {
+    background-color: var(--sn-surface);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius-lg);
+    box-shadow: var(--sn-shadow-card);
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    overflow: hidden;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dossier-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sn-coastal);
+    box-shadow: var(--sn-shadow-lift);
+}
+
+.dossier-spine {
+    background-color: var(--sn-peri);
+    border-right: 1px solid var(--sn-peri-border);
+    color: var(--sn-peri-text);
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.dossier-card.is-written .dossier-spine {
+    background-color: var(--sn-peach-bg);
+    border-right-color: var(--sn-peach-border);
+    color: var(--sn-peach-text);
+}
+
+.dossier-spine-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.85);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dossier-spine-tag {
+    font-family: var(--sn-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dossier-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.dossier-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dossier-code {
+    font-family: var(--sn-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sn-peri-text);
+    background-color: var(--sn-peri);
+    border: 1px solid var(--sn-peri-border);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.dossier-card.is-written .dossier-code {
+    color: var(--sn-peach-text);
+    background-color: var(--sn-peach-bg);
+    border-color: var(--sn-peach-border);
+}
+
+.dossier-term {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--sn-muted);
+}
+
+.dossier-body h3 {
+    font-size: 18.5px;
+    font-weight: 700;
+    color: var(--sn-ink);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.dossier-specs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+}
+
+.metric-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--sn-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-item .ico {
+    width: 14px;
+    height: 14px;
+    color: var(--sn-muted);
+}
+
+.metric-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 999px;
+    background-color: #c2cbc7;
+}
+
+.metric-set-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: var(--sn-mint);
+    color: var(--sn-mint-text);
+    border: 1px solid var(--sn-mint-border);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dossier-actions {
+    padding: 16px 18px;
+    background-color: var(--sn-surface-subtle);
+    border-left: 1px solid #ebefec;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 164px;
+}
+
+.dossier-sub-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dossier-sub-actions .btn {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 12.5px;
+}
+
+.dossier-sub-actions .del-paper-btn {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+}
+
+/* 5. Right-Rail Session Activity Cards (Mint Sage Accents + Blush Peach Exam Codes) */
+.session-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.session-card {
+    background-color: var(--sn-surface);
+    border: 1px solid var(--sn-mint-border);
+    border-radius: var(--sn-radius-lg);
+    padding: 16px 18px;
+    box-shadow: var(--sn-shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.session-card:hover {
+    border-color: var(--sn-coastal);
+    box-shadow: var(--sn-shadow-lift);
+}
+
+.session-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.session-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--sn-ink);
+    line-height: 1.3;
+}
+
+.session-card-course {
+    font-family: var(--sn-mono);
+    font-size: 12px;
+    color: var(--sn-muted);
+    margin-top: 2px;
+}
+
+.session-telemetry {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--sn-radius-md);
+    background-color: var(--sn-mint);
+    border: 1px solid var(--sn-mint-border);
+}
+
+.sess-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sess-cell-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sn-mint-text);
+}
+
+.sess-code-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.copy-mini-btn {
+    border: 1px solid var(--sn-mint-border);
+    background-color: #ffffff;
+    color: var(--sn-ink);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.14s, border-color 0.14s, background-color 0.14s;
+}
+
+.copy-mini-btn:hover {
+    color: var(--sn-peri-text);
+    border-color: var(--sn-peri-border);
+    background-color: var(--sn-peri);
+}
+
+.sess-sub-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sn-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.session-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.session-card-actions .open-ms-btn {
+    flex: 1;
+}
+
+.empty-rail-card {
+    background-color: var(--sn-mint);
+    border: 1px dashed var(--sn-mint-border);
+    border-radius: var(--sn-radius-lg);
+    padding: 24px 18px;
+    text-align: center;
+    color: var(--sn-mint-text);
+    font-size: 13.5px;
+}
+
+/* 6. Live Exam Code Banner */
+.live-code-banner {
+    background-color: var(--sn-sidebar-bg);
+    color: #f9faf5;
+    border: 1px solid #0b1e27;
+    border-radius: var(--sn-radius-lg);
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    box-shadow: var(--sn-shadow-card);
+}
+
+.live-code-banner .muted {
+    color: #c2dae4;
+}
+
+.big-code {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--sn-peach-text);
+    background-color: var(--sn-peach-bg);
+    border: 1px solid var(--sn-peach-border);
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-family: var(--sn-mono);
+}
+
+.live-code-banner .btn.outline {
+    background-color: #f9faf5;
+    color: var(--sn-ink);
+    border-color: #f9faf5;
+}
+
+.code-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: var(--sn-peach-bg);
+    border: 1px solid var(--sn-peach-border);
+    color: var(--sn-peach-text);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    font-family: var(--sn-mono);
+}
+
+/* 7. Inline Forms & Image Exam Panel */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.question-item {
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius-md);
+    padding: 14px 16px;
+    margin-top: 10px;
+    background-color: var(--sn-surface-subtle);
+}
+
+.question-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.options-mini {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 6px;
+    font-size: 13.5px;
+    color: var(--sn-text);
+}
+
+.options-mini .correct {
+    color: var(--sn-mint-text);
+    font-weight: 700;
+}
+
+.inline-panel {
+    margin-bottom: 18px;
+    padding: 18px;
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius-md);
+    background-color: var(--sn-surface-subtle);
+}
+
+.image-exam-panel {
+    padding: 20px 22px;
+    border: 1px solid var(--sn-peri-border);
+    border-radius: var(--sn-radius-lg);
+    background-color: #ffffff;
+    box-shadow: var(--sn-shadow-card);
+}
+
+.image-exam-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.image-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.image-drop-box {
+    background-color: var(--sn-peri);
+    border: 1.5px dashed #a8b4f0;
+    border-radius: var(--sn-radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.img-upload-preview {
+    max-width: 100%;
+    max-height: 190px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--sn-border);
+    background-color: #ffffff;
+}
+
+.image-exam-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.textarea-input {
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.45;
+}
+
+.question-item-text {
+    white-space: pre-line;
+}
+
+/* 8. Status & Publish Pills */
+.publish-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    width: fit-content;
+}
+
+.publish-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: currentColor;
+}
+
+.publish-pill.hidden-state {
+    background-color: var(--sn-peach-bg);
+    color: var(--sn-peach-text);
+    border: 1px solid var(--sn-peach-border);
+}
+
+.publish-pill.published-state {
+    background-color: #ffffff;
+    color: var(--sn-mint-text);
+    border: 1px solid var(--sn-mint-border);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+    .overview-bento,
+    .admin-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .pulse-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .dossier-card {
+        grid-template-columns: 1fr;
+    }
+
+    .dossier-spine {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 10px 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--sn-peri-border);
+    }
+
+    .dossier-card.is-written .dossier-spine {
+        border-bottom-color: var(--sn-peach-border);
+    }
+
+    .dossier-actions {
+        border-left: none;
+        border-top: 1px solid #ebefec;
+        padding: 12px 16px;
+        min-width: 0;
+    }
+
+    .session-telemetry {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .papers-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-pills {
+        width: 100%;
+    }
+
+    .filter-pill {
+        flex: 1;
+        text-align: center;
+    }
+
+    .join-box {
+        flex-direction: column;
+    }
+
+    .code-input {
+        width: 100%;
+        min-width: 0;
+        text-align: center;
+    }
+
+    .join-box .btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .live-code-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .big-code {
+        font-size: 21px;
+        letter-spacing: 3px;
+    }
+}
+
+@media print {
+    .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .preview-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+    }
+}
